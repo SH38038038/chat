@@ -4,6 +4,7 @@ DROP TABLE IF EXISTS chat_rooms;
 create table chat_rooms(
     id bigint AUTO_INCREMENT PRIMARY KEY,
     type varchar(6) NOT NULL,
+    name varchar(100) NOT NULL ,
     image_key varchar(100) NOT NULL,
     direct_key varchar(100) UNIQUE,
     member_count int NOT NULL,
