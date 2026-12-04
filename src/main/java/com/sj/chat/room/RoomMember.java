@@ -64,6 +64,21 @@ public class RoomMember implements Persistable<RoomMemberId> {
     @Column
     private LocalDateTime leftAt;
 
+    public RoomMember(ChatRoom chatRoom, User user, RoomMemberRole role) {
+        this.chatRoom = chatRoom;
+        this.user = user;
+        this.role = role;
+        this.joinedMessageId = 0L;
+        this.lastReadMessageId = 0L;
+        this.pinned = false;
+        this.mute = false;
+        this.leftAt = null;
+    }
+
+    public static RoomMember createRoomMember(ChatRoom chatRoom, User user, RoomMemberRole role) {
+        return new RoomMember(chatRoom, user, role);
+    }
+
     @Override
     public @Nullable RoomMemberId getId() {
         return new RoomMemberId(user.getId(), chatRoom.getId());
